@@ -1,5 +1,5 @@
 import sys
-from typing import Tuple
+from typing import List
 
 
 def operate(cur: int, op: str) -> int:
@@ -20,7 +20,7 @@ def operate(cur: int, op: str) -> int:
     return int(str(cur).replace(a, b))
 
 
-def backtrack(val: int, ops: Tuple[str], count: int):
+def backtrack(val: int, ops: List[str], count: int):
     if count > 3:
         return
 
@@ -29,22 +29,11 @@ def backtrack(val: int, ops: Tuple[str], count: int):
         backtrack(operate(val, op), ops, count + 1)
 
 
-def backtrack2(val: int, ops: Tuple[str]):
-    if val in vals2:
-        return
-    vals2.add(val)
-    for op in ops:
-        v = operate(val, op)
-        if v > 9999:
-            continue
-        backtrack2(v, ops)
-
-
 if __name__ == "__main__":
     filename = sys.argv[1]
     counts = {}
     with open(filename, "r") as f:
-        ops = tuple(s[1:-1] for s in f.read().strip().split(" "))
+        ops = [s[1:-1] for s in f.read().strip().split(" ")]
 
     vals1 = {0}
     backtrack(0, ops, 0)
