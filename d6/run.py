@@ -50,7 +50,7 @@ def triangulate(coords: List[Tuple[int, int]], dists: List[int]) -> Tuple[int, i
         # completely determined -- we're finished
         return (u_min + v_min) // 2, (u_min - v_min) // 2
 
-    # for linearly independent anchors, at least one of these should be fixed
+    # for independent anchors, at least one of these should be fixed
     if u_min == u_max:
         for i in range(len(coords)):
             xi, yi = coords[i]
