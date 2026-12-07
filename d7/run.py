@@ -48,6 +48,7 @@ if __name__ == "__main__":
         A[i][idx[v3]] = 1
         i += 1
 
+    # should probably use a sparse matrix solver, but even O(N^3) is fast at this scale
     soln, _, _, _ = np.linalg.lstsq(A, b, rcond=None)
 
     print(soln[idx["SHOVEL"]])
