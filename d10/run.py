@@ -1,6 +1,6 @@
 import sys
 import math
-from typing import List, Tuple, Dict
+from typing import List, Tuple, Dict, Union, Set
 from collections import deque
 import heapq
 
@@ -29,7 +29,7 @@ def bfs(g: List[List[str]]):
                 q.append((i + di, j + dj, d + 1))
 
 
-def estimated_dist(s: List[Tuple[int, int]]) -> int:
+def estimated_dist(s: Union[List[Tuple[int, int]], Set[Tuple[int, int]]]) -> int:
     return max(shortest_dist[l] for l in s)
 
 
@@ -72,7 +72,7 @@ def astar(
                 heapq.heappush(
                     q,
                     (
-                        count + 1 + estimated_dist(list(occupied)),
+                        count + 1 + estimated_dist(occupied),
                         count + 1,
                         state,
                     ),
